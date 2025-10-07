@@ -3,6 +3,10 @@ services:
   transmission:
     image: lscr.io/linuxserver/transmission:latest
     container_name: transmission
+    cap_add:
+      - NET_ADMIN
+    depends_on:
+      - wireguard
     environment:
       - PUID=1000
       - PGID=1000
@@ -11,6 +15,7 @@ services:
     volumes:
       - ./config/transmission:/config
       - ./data/torrents:/data/torrents
+      - ./custom-scripts:/custom-cont-init.d:ro
     ports:
       - 51413:51413
       - 51413:51413/udp
